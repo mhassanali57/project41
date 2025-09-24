@@ -1,103 +1,113 @@
-import Image from "next/image";
+// app/youtube/page.tsx
+"use client";
 
-export default function Home() {
+import React from "react";
+
+export const SITE_CONFIG = {
+  siteKey: "youtube",
+  title: "YouTube — Hassan",
+  heroTitle: "Welcome to Hassan's YouTube",
+  videos: [
+    {
+      title: "Learn Next.js with Hassan",
+      channel: "Hassan Dev",
+      views: "120K views",
+      img: "https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg"
+    },
+    {
+      title: "Hassan's Top 10 UI Designs",
+      channel: "Hassan UI",
+      views: "95K views",
+      img: "https://img.youtube.com/vi/9bZkp7q19f0/mqdefault.jpg"
+    },
+    {
+      title: "Build a Website like Hassan",
+      channel: "Code with Hassan",
+      views: "60K views",
+      img: "https://img.youtube.com/vi/3JZ_D3ELwOQ/mqdefault.jpg"
+    }
+  ]
+};
+
+const Header: React.FC = () => (
+  <header className="bg-white border-b sticky top-0 z-50">
+    <div className="flex items-center justify-between px-6 py-3">
+      <div className="flex items-center gap-2">
+        <span className="text-red-600 text-2xl font-bold">▶</span>
+        <h1 className="text-xl font-bold">YouTube Hassan</h1>
+      </div>
+      <input
+        type="text"
+        placeholder="Search Hassan"
+        className="px-3 py-2 border rounded-md w-1/2"
+      />
+      <div className="flex gap-6 text-xl">
+        <span>🔔</span>
+        <span>📺</span>
+        <span>👤</span>
+      </div>
+    </div>
+  </header>
+);
+
+const Sidebar: React.FC = () => (
+  <aside className="w-60 bg-white border-r min-h-screen p-4 text-sm">
+    <nav className="flex flex-col gap-3">
+      <a href="#" className="font-medium">🏠 Home</a>
+      <a href="#">🔥 Explore</a>
+      <a href="#">📺 Subscriptions</a>
+      <a href="#">🎵 Music</a>
+      <a href="#">🎮 Gaming</a>
+    </nav>
+  </aside>
+);
+
+const VideoCard: React.FC<{
+  title: string;
+  channel: string;
+  views: string;
+  img: string;
+}> = ({ title, channel, views, img }) => (
+  <div className="w-full">
+    <img src={img} alt={title} className="w-full rounded-lg" />
+    <div className="mt-2">
+      <p className="font-medium line-clamp-2">{title}</p>
+      <p className="text-sm text-gray-600">{channel}</p>
+      <p className="text-xs text-gray-500">{views}</p>
+    </div>
+  </div>
+);
+
+const Feed: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <main className="flex-1 p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 bg-gray-50">
+    {config.videos.map((v, i) => (
+      <VideoCard key={i} {...v} />
+    ))}
+  </main>
+);
+
+const Footer: React.FC = () => (
+  <footer className="bg-white border-t mt-6">
+    <div className="max-w-6xl mx-auto px-6 py-6 text-xs text-gray-500 flex flex-wrap gap-4 justify-center">
+      <a href="#">About Hassan</a>
+      <a href="#">Press</a>
+      <a href="#">Copyright</a>
+      <a href="#">Contact</a>
+      <p>© {new Date().getFullYear()} YouTube Hassan</p>
+    </div>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="flex min-h-screen bg-gray-50">
+      <Sidebar />
+      <div className="flex flex-col flex-1">
+        <Header />
+        <Feed config={config} />
+        <Footer />
+      </div>
     </div>
   );
 }
